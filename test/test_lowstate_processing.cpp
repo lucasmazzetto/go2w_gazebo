@@ -102,7 +102,8 @@ TEST(LowState, FreshnessIsBoundedBySimulationTime)
   EXPECT_TRUE(feedback.fresh(1000000000));
   EXPECT_TRUE(feedback.fresh(2000000000));
   EXPECT_FALSE(feedback.fresh(2000000001));
-  EXPECT_FALSE(feedback.fresh(999999999));
+  EXPECT_TRUE(feedback.fresh(950000000));
+  EXPECT_FALSE(feedback.fresh(949999999));
 }
 
 TEST(LowState, DefaultsAndNativeMetadata)

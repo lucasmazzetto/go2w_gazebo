@@ -83,9 +83,8 @@ bool JointFeedback::update(const sensor_msgs::msg::JointState& msg)
 
 bool JointFeedback::fresh(int64_t now) const
 {
-  // Feedback is fresh only when time has not moved backward and the one-second
-  // stale-data limit has not been exceeded.
-  return valid && now >= stamp_ns_ && now - stamp_ns_ <= 1000000000;
+  // Allow for clock messages arriving slightly after joint feedback.
+  return valid && stamp_ns_ - now <= 50000000 && now - stamp_ns_ <= 1000000000;
 }
 
 void JointFeedback::reset()
